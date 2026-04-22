@@ -63,6 +63,10 @@ $(BUILD)/fuzz-tensors: src/tensors.c
 $(BUILD)/cudaprof: tools/cudaprof.cu
 	$(NVCC) $< $(CUFLAGS) -Xcompiler -fPIC -shared -lcupti -MMD -MP -o $@
 
+$(BUILD)/run-switch: tools/run_switch.c src/tensors.c src/tokenizer.c src/sampler.c
+	@mkdir -p $(BUILD)
+	$(CC) $^ $(CFLAGS) -I src -o $@ -lm -fopenmp -MMD -MP
+
 $(BINARY): $(OBJECTS)
 	$(CC) $^ $(LDFLAGS) -o $@
 

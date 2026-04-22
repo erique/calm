@@ -11,3 +11,5 @@ build/
 *.ncu-rep
 perf.data*
 *.gputrace/
+
+tools/__pycache__/
